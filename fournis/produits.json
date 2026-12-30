@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "nom": "Baguette",
+    "categorie": "Pains",
+    "prix": 200,
+    "image": "images/baguette.webp"
+  },
+  {
+    "id": 2,
+    "nom": "Pain complet",
+    "categorie": "Pains",
+    "prix": 500,
+    "image": "images/pain-complet.webp"
+  },
+  {
+    "id": 3,
+    "nom": "Pain de mie",
+    "categorie": "Pains",
+    "prix": 1000,
+    "image": "images/pain-de-mie.webp"
+  },
+  {
+    "id": 4,
+    "nom": "Croissant",
+    "categorie": "Viennoiseries",
+    "prix": 300,
+    "image": "images/croissant.webp"
+  },
+  {
+    "id": 5,
+    "nom": "Pain au chocolat",
+    "categorie": "Viennoiseries",
+    "prix": 350,
+    "image": "images/pain-au-chocolat.webp"
+  },
+  {
+    "id": 6,
+    "nom": "Éclair au café",
+    "categorie": "Gâteaux",
+    "prix": 500,
+    "image": "images/eclair.webp"
+  },
+  {
+    "id": 7,
+    "nom": "Tarte à la noix de coco",
+    "categorie": "Gâteaux",
+    "prix": 2500,
+    "image": "images/tarte-coco.webp"
+  },
+  {
+    "id": 8,
+    "nom": "Gâteau d’anniversaire",
+    "categorie": "Gâteaux",
+    "prix": 15000,
+    "image": "images/gateau.webp"
+  },
+  {
+    "id": 9,
+    "nom": "Jus de bissap",
+    "categorie": "Boissons",
+    "prix": 300,
+    "image": "images/bissap.webp"
+  },
+  {
+    "id": 10,
+    "nom": "Jus de gingembre",
+    "categorie": "Boissons",
+    "prix": 300,
+    "image": "images/gingembre.webp"
+  }
+]
