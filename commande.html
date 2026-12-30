@@ -8,33 +8,65 @@
     </head>
     <body>
         <header>
-            <img src="fournis/images/logo.svg" alt=" Le logo de la boulangerie Le Bon pain">
-            <h1>Bienvenue chez Le Bon pain</h1>
+            <img src="fournis/images/logo.svg" alt=" Le logo de la boulangerie Le Bon pain" height="48">
+            <span>Bienvenue chez Le Bon pain</span>
            
-            <nav>
+            <nav aria-label="Menu principal">
                 <ul>
-                    <li><a href="index.html" aria-current="page">Accueil</a></li>
+                    <li><a href="index.html">Accueil</a></li>
                     <li><a href="produits.html">Nos produits</a></li>
-                    <li><a href="commande.html">Commander</a></li>
+                    <li><a href="commande.html" aria-current="page">Commander</a></li>
                 </ul>
             </nav>
         </header>    
         <main>
-            <section>
-                <h1>Nos produits</h1>
-            </section>    
-        <main>
+            <h1>Passer une commande</h1>
+            <form id="form-commande">
+                <div id="recapitulatif" aria-live="polite"></div>
+                <div class="champ-formulaire">
+                    <label for="nom">Votre nom</label>
+                    <input type="text" id="nom" placeholder="Ex: Koffi Willy" required>
+                </div>
+
+                <div class="champ-formulaire">
+                    <label for="tel">Téléphone</label>
+                    <input type="tel" id="tel" placeholder="Ex:0707000000" required>
+                    <p id="erreur-tel" class="message-erreur" aria-live="polite"></p>
+                </div>
+
+                <div class="champ=formulaire">
+                    <label for="produit">Produit</label>
+                    <select id="produit" required>
+                        <option value="">Chargement des produits...</option>
+                    </select>
+                </div>
+
+                <div class="champ-formulaire">
+                    <label for="quantite"> Quantité (1 à 50) </label>
+                    <input type="number" id="quantite" min="1" max="50" required>
+                </div>
+
+                <div class="champ-formulaire">
+                    <label for="mode">Mode de récupération</label>
+                    <select id="mode" name="mode">
+                    <option value="retrait">Retrait à la boutique (gratuit)</option>
+                    <option value="livraison">Livraison (+500 FCFA)</option>
+                    </select>
+                </div>
+
+                <p class="total-commande">Total : <span id="total">0</span> FCFA</p>
+
+                <button type="submit">Préparer la commande par WhatsApp</button>
+            </form>   
           
         </main>
-        <footer>
-            
-                <ul>
-                    <li>Adsress: Marcory</li>
-                    <li>Tel: +225 07 07 22 33 44</li>
-                    <li>Horaires: Lundi au samedi: 6h - 20h et dimanche: 6h - 13h</li>
-                </ul>
-            
+        <footer class="pied-contenu">
+            <p><strong>Adresse :</strong> Marcory</p>
+            <p><strong>Téléphone :</strong> <a href="tel:+2250707223344">+225 07 07 22 33 44</a></p>
+            <p><strong>Horaires :</strong> Du lundi au samedi de 6 h à 20 h · Dimanche de 6 h à 13 h</p>
             <p>&copy; 2026 Le Bon pain. Tous droits réservés.</p>
         </footer>
+
+        <script src="commande.js"></script>
     </body>
 </html>    

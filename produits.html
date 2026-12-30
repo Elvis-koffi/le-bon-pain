@@ -8,30 +8,52 @@
     </head>
     <body>
         <header>
-            <img src="fournis/images/logo.svg" alt=" Le logo de la boulangerie Le Bon pain">
-            <h1>Bienvenue chez Le Bon pain</h1>
+            <img src="fournis/images/logo.svg" alt=" Le logo de la boulangerie Le Bon pain" height="48">
+            <span>Bienvenue chez Le Bon pain</span>
             
-            <nav>
+            <nav aria-label="Menu principal">
                 <ul>
-                    <li><a href="index.html" aria-current="page">Accueil</a></li>
-                    <li><a href="produits.html">Nos produits</a></li>
+                    <li><a href="index.html" >Accueil</a></li>
+                    <li><a href="produits.html" aria-current="page">Nos produits</a></li>
                     <li><a href="commande.html">Commander</a></li>
                 </ul>
             </nav>
         </header>    
         <main>
-            <section>
-        <main>
+            <h1>Nos produits</h1>
+            <section class="filtre">
+                <div class="champ-filtre">
+                  <label for="recherche">Rechercher un produit</label>
+                  <input type="search" id="recherche" placeholder="Ex : Baguette, croissant...">
+                </div>
+
+                <div class="champ-filtre">
+                  <label for="categorie">Catégorie</label>
+                  <select id="categorie">
+                    <option value="">Toutes les catégories</option>
+                  </select>
+                </div>
+
+                <div class="champ-filtre">
+                  <label for="tri">Trier par prix</label>
+                  <select id="tri">
+                    <option value="defaut">Tout</option>
+                    <option value="croissant">Prix croissant</option>
+                    <option value="decroissant">Prix décroissant</option>
+                 </select>
+                </div>
+            </section>
+            <p id="statut" aria-live="polite"></p>
+
+            <div id="grille-produits" class="grille-produits"></div>
         </main>
-       <footer>
-            
-                <ul>
-                    <li>Adsress: Marcory</li>
-                    <li>Tel: +225 07 07 22 33 44</li>
-                    <li>Horaires: Lundi au samedi: 6h - 20h et dimanche: 6h - 13h</li>
-                </ul>
-            
+      <footer class="pied-contenu">
+            <p><strong>Adresse :</strong> Marcory</p>
+            <p><strong>Téléphone :</strong> <a href="tel:+2250707223344">+225 07 07 22 33 44</a></p>
+            <p><strong>Horaires :</strong> Du lundi au samedi de 6 h à 20 h · Dimanche de 6 h à 13 h</p>
             <p>&copy; 2026 Le Bon pain. Tous droits réservés.</p>
         </footer>
+
+        <script src="produits.js"></script>
     </body>
 </html>    
