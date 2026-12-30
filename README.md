@@ -6,19 +6,56 @@ Site web vitrine et de commande réalisé dans le cadre de l'examen pratique fro
 * **GitHub Pages** : `https://Elvis-Koffi.github.io/le-bon-pain/`
 * **Dépôt GitHub** : `https://github.com/Elvis-Koffi/le-bon-pain` 
 
-## Ce qui est fait
-* **Structure HTML complète** des trois pages :
-  * `index.html` (accueil, logo, photo de la boutique optimisée en WebP, horaires, lien d'appel direct et accès au catalogue)
-  * `produits.html` (structure de recherche, filtre par catégorie, tri par prix, zone `aria-live="polite"` et grille vide prête à recevoir les données)
-  * `commande.html` (formulaire accessible avec labels, validation HTML native, mode de récupération retrait/livraison, total et zone de récapitulatif `aria-live="polite"`)
-* **Feuille de style unique (`style.css`)** :
-  * Charte graphique et typographie de la maquette (`#FFF8EF`, `#3B2412`, `#8A4B12`, `#F2B33D`, `system-ui`)
-  * Mise en page responsive (grille de 1, 2 et 3 colonnes, largeur max `1100px`, compatible mobile `360px`)
-  * Navigation clavier et focus visible (`:focus-visible`, `aria-current="page"`, `aria-invalid="true"`)
+## Structure du projet
 
-## Ce qui reste à faire (non terminé)
-* **`outils.js`** : fonctions isolées de validation du numéro ivoirien (`telValide`) et de calcul du total (`calculerTotal`).
-* **`tests.html`** : page de tests automatisés avec au moins 6 assertions `console.assert` (4 pour le téléphone, 2 pour le total).
-* **`produits.js`** : chargement dynamique de `produits.json` via `fetch()`, gestion des états de chargement/erreur, recherche insensible aux accents/majuscules/espaces, filtres combinés et mise à jour du compteur.
-* **`commande.js`** : persistance du nom et du téléphone avec `localStorage`, chargement des produits dans le `<select>`, calcul du total en direct, validation du numéro à l'envoi et génération du lien WhatsApp (`https://wa.me/2250707223344?text=...`).
-* **Tests finaux sur GitHub Pages** (vérification du comportement en 3G et sur mobile réel).
+```text
+le-bon-pain/
+├── index.html      # Page d'accueil
+├── produits.html   # Catalogue dynamique avec recherche, filtres et tri
+├── commande.html   # Formulaire de commande avec génération du lien WhatsApp
+├── tests.html      # Page de tests unitaires (console.assert)
+├── style.css       # Feuille de style unique partagée par les trois pages
+├── outils.js       # Fonctions pures (validation du téléphone et calcul du total)
+├── produits.js     # Logique du catalogue (fetch, filtres, tri, rendu DOM)
+├── commande.js     # Logique de commande (localStorage, total en direct, WhatsApp)
+├── produits.json   # Données du catalogue (10 produits)
+├── images/         # Logo SVG, photo de la boutique (WebP) et photos produits
+└── README.md       # Documentation du projet
+```
+
+## Ce qui est fait
+
+### 1. Intégration HTML & Accessibilité
+* **En-tête et pied de page communs** sur les trois pages, avec indication claire de la page active (`aria-current="page"`) et un `<title>` distinct par page.
+* **Page d'accueil (`index.html`)** : présentation de la boulangerie, logo, photo optimisée (`boutique-800.webp` avec `width`/`height` et `alt`), horaires, lien d'appel direct (`tel:+2250707223344`) et accès au catalogue.
+* **Catalogue (`produits.html`)** : formulaire de filtrage avec `<label>` associés, zone de statut `aria-live="polite"` et conteneur de grille vide (aucun produit écrit en dur).
+* **Commande (`commande.html`)** : formulaire accessible (nom, téléphone, produit, quantité de 1 à 50, mode de récupération retrait/livraison), validation HTML native et zone de récapitulatif `aria-live="polite"`.
+
+### 2. Design & Responsive (`style.css`)
+* Respect de la palette et de la typographie de la maquette (`#FFF8EF`, `#3B2412`, `#8A4B12`, `#F2B33D`, `system-ui`).
+* Largeur maximale centrée de `1100px`, boutons d'au moins `44px` de haut et affichage sans défilement horizontal dès `360px`.
+* Grille responsive des produits : **1 colonne** sur téléphone, **2 colonnes** dès `600px`, **3 colonnes** dès `1000px` (`gap: 16px`).
+* Focus clavier visible (`:focus-visible`) et mise en valeur des champs invalides (`[aria-invalid="true"]`).
+
+### 3. Logique JavaScript
+* **`outils.js`** :
+  * `telValide(numero)` : valide un numéro ivoirien à 10 chiffres commençant par `01`, `05` ou `07` (espaces et préfixe `+225` acceptés).
+  * `calculerTotal(prixUnitaire, quantite, livraison)` : calcule le montant total en ajoutant `500 FCFA` en cas de livraison.
+* **`produits.js`** :
+  * Chargement dynamique de `produits.json` via `fetch()` avec message d'attente et gestion d'erreur réseau.
+  * Génération automatique des catégories et affichage des cartes avec `loading="lazy"`, `width="400"`, `height="300"` et `alt`.
+  * Recherche insensible aux accents, majuscules et espaces, filtre par catégorie et tri par prix combinables en temps réel.
+  * Mise à jour du compteur de résultats dans `#statut`.
+* **`commande.js`** :
+  * Restauration et sauvegarde du nom et du téléphone via `localStorage`.
+  * Chargement des produits dans le `<select>` depuis `produits.json`.
+  * Calcul du total en direct à chaque modification.
+  * Validation du numéro à l'envoi (message explicatif, `aria-invalid="true"`, `.focus()` si invalide) et génération du récapitulatif avec lien **WhatsApp** (`https://wa.me/2250707223344?text=...`) encodé via `encodeURIComponent`.
+
+### 4. Tests (`tests.html`)
+* Exécution de **6 assertions `console.assert()`** couvrant `telValide` (numéro valide, avec `+225` et espaces, 9 chiffres, préfixe `08`) et `calculerTotal` (avec et sans livraison).
+
+## Ce qui reste à vérifier avant le rendu final
+* Remplacer les liens placeholders en haut de ce fichier par les vrais liens du dépôt GitHub et de GitHub Pages.
+* Vérifier le fonctionnement complet de `fetch()` directement sur **GitHub Pages** (et non en `file://`).
+* Tester le site en simulation mobile (`360px`) et réseau 3G dans Chrome DevTools, ainsi que sur téléphone réel.
