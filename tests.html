@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests · Boulangerie Le Bon Pain</title>
+</head>
+<body>
+  <h1>Tests unitaires (outils.js)</h1>
+  <p>Ouvre la Console de Chrome (<code>F12</code> → onglet <strong>Console</strong>) pour voir les résultats.</p>
+
+  <script src="outils.js"></script>
+  <script>
+    // 4 tests pour la validation du numéro ivoirien (telValide)
+    console.assert(
+      telValide("0707223344") === true,
+      "Échec : un numéro valide de 10 chiffres commençant par 07 doit retourner true"
+    );
+
+    console.assert(
+      telValide("+225 05 12 34 56 78") === true,
+      "Échec : un numéro valide avec +225 et des espaces doit retourner true"
+    );
+
+    console.assert(
+      telValide("070722334") === false,
+      "Échec : un numéro de 9 chiffres doit retourner false"
+    );
+
+    console.assert(
+      telValide("0807223344") === false,
+      "Échec : un numéro commençant par 08 doit retourner false"
+    );
+
+    // 2 tests pour le calcul du total (calculerTotal)
+    console.assert(
+      calculerTotal(500, 3, false) === 1500,
+      "Échec : sans livraison, 3 × 500 FCFA doit donner 1500 FCFA"
+    );
+
+    console.assert(
+      calculerTotal(500, 3, true) === 2000,
+      "Échec : avec livraison (+500 FCFA), 3 × 500 FCFA doit donner 2000 FCFA"
+    );
+
+    console.log("Tous les tests de outils.js ont été exécutés.");
+  </script>
+</body>
+</html>
